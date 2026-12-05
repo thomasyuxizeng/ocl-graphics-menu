@@ -1,0 +1,454 @@
+[
+ {
+  "title": "Before the show and in breaks",
+  "scenes": [
+   {
+    "title": "Starting soon",
+    "ask": "A countdown to the start time with the next match, or the next two. Times can be shown for Sydney, Melbourne, Brisbane, Adelaide, Perth, Auckland or Seoul.",
+    "states": [
+     {
+      "id": "pregame-over-vmix",
+      "label": "Starting soon"
+     }
+    ]
+   },
+   {
+    "title": "Schedule",
+    "ask": "The day's matches, for today or any match day. Results fill in as matches finish. A long day runs over pages.",
+    "states": [
+     {
+      "id": "schedule-over-vmix",
+      "label": "Upcoming"
+     },
+     {
+      "id": "schedule-results-over-vmix",
+      "label": "With results"
+     },
+     {
+      "id": "schedule-one-over-vmix",
+      "label": "One match left"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Standings and bracket",
+  "scenes": [
+   {
+    "title": "Swiss standings",
+    "ask": "Ask for a group: Advanced, In contention or Eliminated. Each team's round-by-round results are shown.",
+    "states": [
+     {
+      "id": "bracket-swiss-advanced-over-vmix",
+      "label": "Advanced"
+     },
+     {
+      "id": "bracket-swiss-contention-over-vmix",
+      "label": "In contention"
+     },
+     {
+      "id": "bracket-swiss-eliminated-over-vmix",
+      "label": "Eliminated"
+     }
+    ]
+   },
+   {
+    "title": "Play-in",
+    "ask": "The play-in matches and results.",
+    "states": [
+     {
+      "id": "bracket-playin-over-vmix",
+      "label": "Play-in"
+     }
+    ]
+   },
+   {
+    "title": "Playoffs",
+    "ask": "The full playoff bracket.",
+    "states": [
+     {
+      "id": "bracket-playoffs-over-vmix",
+      "label": "Full bracket"
+     }
+    ]
+   },
+   {
+    "title": "Upper bracket",
+    "ask": "The upper bracket on its own.",
+    "states": [
+     {
+      "id": "bracket-upper-over-vmix",
+      "label": "Upper bracket"
+     }
+    ]
+   },
+   {
+    "title": "Lower bracket",
+    "ask": "The lower bracket on its own.",
+    "states": [
+     {
+      "id": "bracket-lower-over-vmix",
+      "label": "Lower bracket"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Stats boards",
+  "scenes": [
+   {
+    "title": "Overview",
+    "ask": "The tournament so far: games, average game length, kills per game, most picked, most banned, first-dragon win rate.",
+    "states": [
+     {
+      "id": "stats-board-over-vmix",
+      "label": "Overview"
+     }
+    ]
+   },
+   {
+    "title": "Leaders",
+    "ask": "The top five players on one stat. CS per minute, vision, gold and CS lead at 15, and solo kills show one role at a time: name the role.",
+    "states": [
+     {
+      "id": "stats-board-leaders-over-vmix",
+      "label": "KDA"
+     },
+     {
+      "id": "stats-board-leaders-kills-over-vmix",
+      "label": "Total kills"
+     },
+     {
+      "id": "stats-board-leaders-cs-per-min-over-vmix",
+      "label": "CS per minute"
+     },
+     {
+      "id": "stats-board-leaders-dpm-over-vmix",
+      "label": "Damage per minute"
+     },
+     {
+      "id": "stats-board-leaders-damage-share-over-vmix",
+      "label": "Damage share"
+     },
+     {
+      "id": "stats-board-leaders-vision-per-min-over-vmix",
+      "label": "Vision per minute"
+     },
+     {
+      "id": "stats-board-leaders-kp-over-vmix",
+      "label": "Kill participation"
+     },
+     {
+      "id": "stats-board-leaders-gpm-over-vmix",
+      "label": "Gold per minute"
+     },
+     {
+      "id": "stats-board-leaders-gold-share-over-vmix",
+      "label": "Gold share"
+     },
+     {
+      "id": "stats-board-leaders-gold-diff15-over-vmix",
+      "label": "Gold lead at 15"
+     },
+     {
+      "id": "stats-board-leaders-cs-diff15-over-vmix",
+      "label": "CS lead at 15"
+     },
+     {
+      "id": "stats-board-leaders-solo-kills-over-vmix",
+      "label": "Solo kills per game"
+     },
+     {
+      "id": "stats-board-leaders-damage-per-gold-over-vmix",
+      "label": "Damage per gold"
+     }
+    ]
+   },
+   {
+    "title": "Champions",
+    "ask": "Picks, bans and presence, for all roles or one role.",
+    "states": [
+     {
+      "id": "stats-board-priority-over-vmix",
+      "label": "All roles"
+     },
+     {
+      "id": "stats-board-priority-top-over-vmix",
+      "label": "Top"
+     },
+     {
+      "id": "stats-board-priority-jungle-over-vmix",
+      "label": "Jungle"
+     },
+     {
+      "id": "stats-board-priority-mid-over-vmix",
+      "label": "Mid"
+     },
+     {
+      "id": "stats-board-priority-bot-over-vmix",
+      "label": "Bot"
+     },
+     {
+      "id": "stats-board-priority-support-over-vmix",
+      "label": "Support"
+     }
+    ]
+   },
+   {
+    "title": "Champion spotlight",
+    "ask": "One champion in focus: any champion, or the most present one.",
+    "states": [
+     {
+      "id": "stats-board-champion-over-vmix",
+      "label": "Champion spotlight"
+     }
+    ]
+   },
+   {
+    "title": "Player spotlight",
+    "ask": "One player's champion pool and recent games. Any player; tournament numbers, OP.gg solo queue, or both.",
+    "states": [
+     {
+      "id": "stats-board-spotlight-over-vmix",
+      "label": "Tournament"
+     },
+     {
+      "id": "stats-board-spotlight-both-over-vmix",
+      "label": "Tournament + OP.gg"
+     },
+     {
+      "id": "stats-board-spotlight-opgg-over-vmix",
+      "label": "OP.gg"
+     }
+    ]
+   },
+   {
+    "title": "Player highlight",
+    "ask": "One player's form and best game. Any player; tournament numbers, OP.gg solo queue, or both.",
+    "states": [
+     {
+      "id": "stats-board-player-over-vmix",
+      "label": "Tournament"
+     },
+     {
+      "id": "stats-board-player-both-over-vmix",
+      "label": "Tournament + OP.gg"
+     },
+     {
+      "id": "stats-board-player-opgg-over-vmix",
+      "label": "OP.gg"
+     }
+    ]
+   },
+   {
+    "title": "Team comparison",
+    "ask": "The whole field: record, pace (kills, gold per minute, game time), early game (first blood, tower, dragon) or objectives (dragons, barons, dragon control).",
+    "states": [
+     {
+      "id": "stats-board-teams-over-vmix",
+      "label": "Record"
+     },
+     {
+      "id": "stats-board-teams-early-over-vmix",
+      "label": "Early game"
+     }
+    ]
+   },
+   {
+    "title": "Team comparison, one team",
+    "ask": "One team: its players, pace, early game or objectives.",
+    "states": [
+     {
+      "id": "stats-board-team-over-vmix",
+      "label": "Players"
+     },
+     {
+      "id": "stats-board-team-pace-over-vmix",
+      "label": "Pace"
+     },
+     {
+      "id": "stats-board-team-early-over-vmix",
+      "label": "Early game"
+     },
+     {
+      "id": "stats-board-team-objectives-over-vmix",
+      "label": "Objectives"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Head to head and line-up",
+  "scenes": [
+   {
+    "title": "Head to head",
+    "ask": "Two teams: the current match, any scheduled match or any two teams. Lane against lane on one stat, or tempo, early game or objectives.",
+    "states": [
+     {
+      "id": "h2h-over-vmix",
+      "label": "Lanes: KDA"
+     },
+     {
+      "id": "h2h-lanes-cs-per-min-over-vmix",
+      "label": "Lanes: CS per minute"
+     },
+     {
+      "id": "h2h-lanes-damage-share-over-vmix",
+      "label": "Lanes: damage share"
+     },
+     {
+      "id": "h2h-lanes-kp-over-vmix",
+      "label": "Lanes: kill participation"
+     },
+     {
+      "id": "h2h-lanes-gold-diff15-over-vmix",
+      "label": "Lanes: gold lead at 15"
+     },
+     {
+      "id": "h2h-tempo-over-vmix",
+      "label": "Tempo"
+     },
+     {
+      "id": "h2h-early-over-vmix",
+      "label": "Early game"
+     },
+     {
+      "id": "h2h-objectives-over-vmix",
+      "label": "Objectives"
+     },
+     {
+      "id": "h2h-both-over-vmix",
+      "label": "Tournament + OP.gg"
+     },
+     {
+      "id": "h2h-opgg-over-vmix",
+      "label": "OP.gg ranks only"
+     }
+    ]
+   },
+   {
+    "title": "Team line-up",
+    "ask": "Any team's players by role, with tournament numbers, solo queue ranks, or both. Subs are listed.",
+    "states": [
+     {
+      "id": "roster-both-over-vmix",
+      "label": "Tournament + solo queue"
+     },
+     {
+      "id": "roster-opgg-over-vmix",
+      "label": "Solo queue only"
+     },
+     {
+      "id": "roster-bench-over-vmix",
+      "label": "With subs"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "During the draft",
+  "scenes": [
+   {
+    "title": "Draft insights",
+    "ask": "On the draft screen during champion select: each champion's tournament figures, a Fearless strip of champions already used, and each player's own stats once all ten are locked.",
+    "states": [
+     {
+      "id": "asc22-draft-insights",
+      "label": "Mid-draft"
+     },
+     {
+      "id": "asc22-draft-insights-fearless",
+      "label": "Fearless series"
+     },
+     {
+      "id": "asc22-draft-insights-locked",
+      "label": "All ten locked"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "After a game",
+  "scenes": [
+   {
+    "title": "Post-game",
+    "ask": "The latest game, any earlier game, or the whole series. Pages: Teams, Standouts, All ten players.",
+    "states": [
+     {
+      "id": "asc22-postgame",
+      "label": "Teams, one game"
+     },
+     {
+      "id": "asc22-postgame-series",
+      "label": "Teams, whole series"
+     },
+     {
+      "id": "asc22-postgame-standouts",
+      "label": "Standouts, one game"
+     },
+     {
+      "id": "asc22-postgame-standouts-series",
+      "label": "Standouts, whole series"
+     },
+     {
+      "id": "asc22-postgame-standouts-b",
+      "label": "All ten players, one game"
+     },
+     {
+      "id": "asc22-postgame-standouts-b-series",
+      "label": "All ten players, whole series"
+     },
+     {
+      "id": "asc22-postgame-series-g4",
+      "label": "Series after 3–1"
+     },
+     {
+      "id": "asc22-postgame-series-g5",
+      "label": "Series after 3–2"
+     },
+     {
+      "id": "asc22-postgame-game5",
+      "label": "Before a game 5"
+     }
+    ]
+   },
+   {
+    "title": "MVP",
+    "ask": "Player of the game or of the series. Auto picks the best KDA on the winning side; ask for anyone else by name.",
+    "states": [
+     {
+      "id": "asc22-mvp",
+      "label": "Player of the game"
+     },
+     {
+      "id": "asc22-mvp-series",
+      "label": "Player of the series"
+     },
+     {
+      "id": "mvp-over-vmix",
+      "label": "Beside the casters"
+     }
+    ]
+   },
+   {
+    "title": "Series winner",
+    "ask": "The winning team, the score and the opponent, over the graphics scene or straight over the game.",
+    "states": [
+     {
+      "id": "win-over-vmix",
+      "label": "Over the graphics scene"
+     },
+     {
+      "id": "win-over-game",
+      "label": "Over the game"
+     }
+    ]
+   }
+  ]
+ }
+]

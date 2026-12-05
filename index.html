@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OCL Ascension graphics menu</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"OCL Serif";src:url(fonts/GeistSerif-Regular-latin.woff) format("woff");font-display:swap}
+@font-face{font-family:"OCL Grotesk";src:url(fonts/SpaceGrotesk-Variable-latin.woff) format("woff");font-weight:300 700;font-display:swap}
+:root{color-scheme:dark;--void:#1b1622;--abyss:#302634;--dusk:#4b4462;--steel:#5a77ab;--sky:#45b1e6;--red:#ff2e4d;--ink:#f4f2fa;--ink2:#b9b3c9;--line:rgba(244,242,250,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 "OCL Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(24px,4vw,48px) 0 8px}
+h1{font:400 clamp(32px,4.4vw,52px)/1.05 "OCL Serif",Georgia,serif;margin:0;text-wrap:balance}
+h1 b{font-weight:400;color:var(--red)}
+.sub{color:var(--ink2);margin:10px 0 0;max-width:68ch}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 40px;margin:20px 0 28px;padding:16px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none}
+.how li{padding:4px 0;color:var(--ink2)}
+.how b{color:var(--ink);font-weight:600}
+.keys{color:var(--ink2);font-size:14px;margin:0 0 10px}
+kbd{font:inherit;color:var(--ink);border-bottom:1px solid var(--dusk);padding:0 2px}
+.monitor{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-top:2px solid var(--red)}
+.monitor img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .18s ease-out}
+.monitor img.fade{opacity:0}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 24px;padding:16px 0 12px;border-bottom:1px solid var(--line)}
+.now{flex:1 1 360px}
+.now small{display:block;color:var(--sky);font-size:14px;font-weight:600}
+.now h2{font:400 clamp(26px,3vw,34px)/1.1 "OCL Serif",Georgia,serif;margin:2px 0 0}
+.now h2 span{color:var(--ink2);font:500 18px/1.2 "OCL Grotesk",sans-serif;margin-left:10px}
+.now p{margin:8px 0 0;color:var(--ink2);max-width:72ch}
+.ctl{display:flex;gap:8px;align-items:center}
+button{font:600 15px/1 "OCL Grotesk",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--dusk);min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--steel)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.count{color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
+.states{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0 4px}
+.states button{flex:none;font-weight:500;border-color:var(--line)}
+.states button[aria-current=true]{border-color:var(--sky);color:var(--sky)}
+section{padding:clamp(28px,4vw,48px) 0 0}
+section h3{font:400 30px/1.1 "OCL Serif",Georgia,serif;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+section h3 span{font:500 14px/1 "OCL Grotesk",sans-serif;color:var(--ink2);margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px 20px}
+.card{display:block;width:100%;text-align:left;border:0;padding:0;background:none;min-height:0}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--abyss);transition:transform .2s ease-out}
+.card:hover img{transform:translateY(-2px)}
+.card b{display:block;font:400 21px/1.2 "OCL Serif",Georgia,serif;margin-top:10px}
+.card span{display:block;color:var(--ink2);font-size:14px;font-weight:500;margin-top:2px}
+.card[aria-current=true] img{outline:2px solid var(--sky);outline-offset:3px}
+.prose{max-width:860px}
+.prose p{color:var(--ink2);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;margin:0 0 18px}
+th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+td:first-child{white-space:nowrap;font-weight:600;padding-right:28px}
+td:last-child{color:var(--ink2)}
+ul.plain{margin:0;padding:0 0 0 18px;color:var(--ink2)}
+ul.plain li{padding:4px 0}
+ul.plain b{color:var(--ink);font-weight:600}
+footer{color:var(--ink2);font-size:14px;padding:48px 0 40px}
+.monitor:fullscreen{border:0}
+@media (max-width:600px){.ctl{width:100%}.ctl button{flex:1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.card b{font-size:17px}td:first-child{white-space:normal}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>OCL Ascension <b>graphics menu</b></h1>
+    <p class="sub" id="sub">Every graphic you can ask the producer for, as viewers see it.</p>
+    <ul class="how">
+      <li><b>Ask by name</b>, plus one of its options: "Leaders, CS per minute, mid lane" or "Head to head, early game".</li>
+      <li><b>Give a few seconds' notice.</b> The producer checks a preview, then takes it in with the stinger.</li>
+      <li><b>Switching options</b> on a graphic that's already up is a quick change.</li>
+      <li><b>Stats, head to head and draft insights</b> can cover the whole tournament or one stage ("Swiss only").</li>
+      <li><b>Every stats board</b> can filter by role, one team, or a minimum number of games.</li>
+      <li><b>Not sure what to ask for?</b> The producer can list every board a team ranks on. Try "What's good for VCS?"</li>
+    </ul>
+  </header>
+
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> step through · <kbd>F</kbd> full screen</p>
+  <div class="monitor" id="monitor"><img id="pic" alt=""></div>
+  <div class="bar">
+    <div class="now"><small id="fam">&nbsp;</small><h2 id="title">Loading…</h2><p id="ask"></p></div>
+    <div class="ctl">
+      <button id="prev" aria-label="Previous">←</button>
+      <button id="next" aria-label="Next">→</button>
+      <button id="full" aria-label="Full screen">Full screen</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="states" id="states" role="toolbar" aria-label="Options for this graphic"></div>
+
+  <main id="index"></main>
+
+  <section aria-labelledby="ingame" class="prose">
+    <h3 id="ingame">In game<span>on the HUD, switched by the observer</span></h3>
+    <table>
+      <thead><tr><th>Ask for</th><th>What appears</th></tr></thead>
+      <tbody>
+        <tr><td>Scoreboard</td><td>Top scoreboard with the kill feed, objective banners and Baron or Elder power plays</td></tr>
+        <tr><td>Player band</td><td>Bottom band: items, KDA, CS and gold for all ten</td></tr>
+        <tr><td>Player tabs</td><td>Health, level, ultimate and summoner cooldowns in the band</td></tr>
+        <tr><td>Objective timers</td><td>Baron, plus grubs and Herald before 20:00; Dragon or Elder with soul points; inhibitor respawns</td></tr>
+        <tr><td>Teamfight</td><td>Live teamfight view with the side-coloured flames</td></tr>
+        <tr><td>Last teamfight</td><td>Recap of the last fight (it also shows for 8 seconds after every fight)</td></tr>
+        <tr><td>Gold graph</td><td>Side panel: gold over time, marked with objectives and fights</td></tr>
+        <tr><td>Damage graph</td><td>Side panel: damage to champions, all ten players</td></tr>
+        <tr><td>Kill participation</td><td>Side panel, with the top duos</td></tr>
+        <tr><td>Death recap</td><td>Side panel: where the damage came from</td></tr>
+        <tr><td>Ten-player compare</td><td>Side panel: gold, damage, CS, tower plates or role quest</td></tr>
+        <tr><td>Lane matchups</td><td>Side panel: level, gold and CS lane by lane</td></tr>
+        <tr><td>Champion detail</td><td>Focus card for one player</td></tr>
+      </tbody>
+    </table>
+    <p>These show without anyone asking: the match intro at 0:00, first blood, multi-kills, shutdowns, aces, objective steals, bounties, big gold swings, level-ups and finished items.</p>
+    <p>Not on the HUD: runes, skins, patch, objective DPS, gold efficiency.</p>
+  </section>
+
+  <section aria-labelledby="needs" class="prose">
+    <h3 id="needs">What needs data first</h3>
+    <ul class="plain">
+      <li><b>Leaders</b> count players with 3 or more games, and need at least 3 of them.</li>
+      <li><b>One team's</b> early game and dragon control, and the head-to-head tempo, early game and objectives views, need 5 games per team. <b>Champion win rates by role</b> need 5 picks.</li>
+      <li><b>OP.gg numbers</b> are on player spotlight, player highlight, head to head and the line-up. The other stats boards count tournament games only.</li>
+      <li><b>Post-game</b> appears once a game has finished, <b>series winner</b> once a series has, and <b>draft insights</b> only during champion select.</li>
+      <li>When something has no data yet, the graphic says so. It never makes up a number.</li>
+    </ul>
+  </section>
+
+  <footer>Pictures are captured from the OCL Ascension graphics at 1920 × 1080 with real tournament teams and players. Live numbers will differ.</footer>
+</div>
+<script>
+{
+  const $ = (id) => document.getElementById(id)
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  let flat = [], cur = 0
+  const pic = $('pic')
+
+  function show(i, push = true) {
+    cur = (i + flat.length) % flat.length
+    const s = flat[cur]
+    pic.classList.add('fade')
+    const img = new Image()
+    img.onload = img.onerror = () => { pic.src = img.src; pic.alt = `${s.scene}: ${s.label}`; pic.classList.remove('fade') }
+    img.src = `img/full/${s.id}.jpg`
+    new Image().src = `img/full/${flat[(cur + 1) % flat.length].id}.jpg`
+    $('fam').textContent = s.family
+    $('title').innerHTML = s.label === s.scene ? esc(s.scene) : `${esc(s.scene)}<span>${esc(s.label)}</span>`
+    $('ask').textContent = s.ask
+    $('count').textContent = `${cur + 1} of ${flat.length}`
+    const siblings = flat.filter((x) => x.scene === s.scene && x.family === s.family)
+    $('states').innerHTML = siblings.length > 1
+      ? siblings.map((x) => `<button data-i="${x.i}" aria-current="${x.i === cur}">${esc(x.label)}</button>`).join('')
+      : ''
+    document.querySelectorAll('.card').forEach((c) => c.setAttribute('aria-current', c.dataset.key === `${s.family}|${s.scene}`))
+    if (push && location.hash !== `#${s.id}`) history.replaceState(null, '', `#${s.id}`)
+  }
+
+  function render(families) {
+    families.forEach((f) => f.scenes.forEach((sc) => sc.states.forEach((st) => flat.push({ i: flat.length, id: st.id, label: st.label, scene: sc.title, ask: sc.ask, family: f.title }))))
+    const scenes = families.reduce((n, f) => n + f.scenes.length, 0)
+    $('sub').textContent = `Every graphic you can ask the producer for, as viewers see it: ${scenes} graphics and ${flat.length} options. Click a graphic below to see it full size, then step through its options.`
+    $('index').innerHTML = families.map((f) => `
+      <section aria-label="${esc(f.title)}"><h3>${esc(f.title)}</h3>
+        <div class="grid">${f.scenes.map((sc) => {
+          const first = flat.find((x) => x.id === sc.states[0].id)
+          return `<button class="card" data-i="${first.i}" data-key="${esc(f.title)}|${esc(sc.title)}">
+            <img src="img/thumb/${esc(sc.states[0].id)}.jpg" alt="" loading="lazy" width="640" height="360">
+            <b>${esc(sc.title)}</b><span>${sc.states.length === 1 ? '&nbsp;' : `${sc.states.length} options`}</span></button>`
+        }).join('')}</div></section>`).join('')
+    const start = flat.findIndex((x) => `#${x.id}` === location.hash)
+    show(start < 0 ? 0 : start, false)
+  }
+
+  $('prev').addEventListener('click', () => show(cur - 1))
+  $('next').addEventListener('click', () => show(cur + 1))
+  $('full').addEventListener('click', () => { const m = $('monitor'); (document.fullscreenElement ? document.exitFullscreen() : m.requestFullscreen?.())?.catch?.(() => {}) })
+  $('states').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(+b.dataset.i) })
+  $('index').addEventListener('click', (e) => { const b = e.target.closest('.card'); if (b) { show(+b.dataset.i); $('monitor').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) } })
+  addEventListener('keydown', (e) => {
+    if (e.target.closest('input,textarea,select') || e.altKey || e.ctrlKey || e.metaKey) return
+    if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault() }
+    else if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault() }
+    else if (e.key === 'f' || e.key === 'F') $('full').click()
+  })
+  addEventListener('hashchange', () => { const i = flat.findIndex((x) => `#${x.id}` === location.hash); if (i >= 0 && i !== cur) show(i, false) })
+
+  fetch('scenes.json').then((r) => r.json()).then(render).catch(() => { $('title').textContent = 'The graphics list did not load. Reload the page.' })
+}
+</script>
+</body>
+</html>
