@@ -18,15 +18,7 @@
     "states": [
      {
       "id": "schedule-over-vmix",
-      "label": "Upcoming"
-     },
-     {
-      "id": "schedule-results-over-vmix",
-      "label": "With results"
-     },
-     {
-      "id": "schedule-one-over-vmix",
-      "label": "One match left"
+      "label": "Today"
      }
     ]
    }
@@ -55,41 +47,41 @@
    },
    {
     "title": "Play-in",
-    "ask": "The play-in matches and results.",
+    "ask": "The play-in matches and results. It hasn't been played yet, so this picture uses made-up results.",
     "states": [
      {
       "id": "bracket-playin-over-vmix",
-      "label": "Play-in"
+      "label": "Play-in (example)"
      }
     ]
    },
    {
     "title": "Playoffs",
-    "ask": "The full playoff bracket.",
+    "ask": "The full playoff bracket. The playoffs havent started, so this picture uses made-up results.",
     "states": [
      {
       "id": "bracket-playoffs-over-vmix",
-      "label": "Full bracket"
+      "label": "Full bracket (example)"
      }
     ]
    },
    {
     "title": "Upper bracket",
-    "ask": "The upper bracket on its own.",
+    "ask": "The upper bracket on its own. Made-up results until the playoffs start.",
     "states": [
      {
       "id": "bracket-upper-over-vmix",
-      "label": "Upper bracket"
+      "label": "Upper bracket (example)"
      }
     ]
    },
    {
     "title": "Lower bracket",
-    "ask": "The lower bracket on its own.",
+    "ask": "The lower bracket on its own. Made-up results until the playoffs start.",
     "states": [
      {
       "id": "bracket-lower-over-vmix",
-      "label": "Lower bracket"
+      "label": "Lower bracket (example)"
      }
     ]
    }
@@ -379,18 +371,6 @@
      {
       "id": "asc22-postgame-standouts-b-series",
       "label": "All ten players, whole series"
-     },
-     {
-      "id": "asc22-postgame-series-g4",
-      "label": "Series after 3–1"
-     },
-     {
-      "id": "asc22-postgame-series-g5",
-      "label": "Series after 3–2"
-     },
-     {
-      "id": "asc22-postgame-game5",
-      "label": "Before a game 5"
      }
     ]
    },
