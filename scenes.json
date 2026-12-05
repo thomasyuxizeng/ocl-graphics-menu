@@ -350,29 +350,6 @@
   ]
  },
  {
-  "title": "During the draft",
-  "scenes": [
-   {
-    "title": "Draft insights",
-    "ask": "On the draft screen during champion select: each champion's tournament figures, a Fearless strip of champions already used, and each player's own stats once all ten are locked.",
-    "states": [
-     {
-      "id": "asc22-draft-insights",
-      "label": "Mid-draft"
-     },
-     {
-      "id": "asc22-draft-insights-fearless",
-      "label": "Fearless series"
-     },
-     {
-      "id": "asc22-draft-insights-locked",
-      "label": "All ten locked"
-     }
-    ]
-   }
-  ]
- },
- {
   "title": "After a game",
   "scenes": [
    {
